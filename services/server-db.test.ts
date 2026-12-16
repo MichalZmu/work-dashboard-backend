@@ -4,8 +4,6 @@ import mongoose from "mongoose";
 import { response } from "../testing/unit-fixtures.js";
 process.env.MONGO_URI = "mongodb://127.0.0.1:1/never-connected-unit-test";
 process.env.JWT_SECRET = "unit-only";
-process.env.NOTION_KEY = "unused";
-process.env.NOTION_DATABASE_ID = "unused";
 const cache = { conn: null as any, promise: null as any };
 (globalThis as any).mongoose = cache;
 const { default: connectDB } = await import("../utils/db.js");
@@ -43,7 +41,12 @@ test("standalone server waits for storage and closes HTTP and database connectio
   cache.promise = null;
   t.mock.method(mongoose, "connect", async () => mongoose);
   const disconnect = t.mock.method(mongoose, "disconnect", async () => {});
+  assert.equal(process.env.NOTION_KEY, undefined);
+  assert.equal(process.env.NOTION_DATABASE_ID, undefined);
   const { default: app } = await import("../api/index.js");
+  const mounted = (app as any)._router.stack.map((layer: any) => String(layer.regexp?.source));
+  assert.ok(mounted.some((source: string) => source.includes("\\/api\\/my-tasks")));
+  assert.ok(!mounted.some((source: string) => source.includes("\\/api\\/tasks")));
   const signals = new Map<string, () => void>();
   const originalOn = process.on.bind(process);
   t.mock.method(process, "on", ((signal: string, callback: () => void) => {

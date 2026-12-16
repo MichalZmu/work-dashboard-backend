@@ -7,8 +7,6 @@ import { GoogleAttempt } from "../models/GoogleAttempt.js";
 import { RequestLimit } from "../models/RequestLimit.js";
 import { response } from "../testing/unit-fixtures.js";
 process.env.JWT_SECRET = "unit-only";
-process.env.NOTION_KEY = "unused";
-process.env.NOTION_DATABASE_ID = "unused";
 const { createGoogleRouter } = await import("./google.routes.js");
 const owner = "000000000000000000000001",
   browserKey = "a".repeat(64);

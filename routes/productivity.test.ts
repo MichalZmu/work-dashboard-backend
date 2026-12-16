@@ -5,8 +5,6 @@ import { User } from '../models/User.js';
 import { FocusSession } from '../models/FocusSession.js';
 import { defaultGoals } from '../services/productivity-contract.js';
 process.env.JWT_SECRET ??= 'productivity-unit-tests';
-process.env.NOTION_KEY ??= 'unused';
-process.env.NOTION_DATABASE_ID ??= 'unused';
 process.env.MONGO_URI ??= 'mongodb://127.0.0.1:27017/productivity-unit-tests';
 const userRouter = (await import('./user.routes.js')).default;
 const { focusRouter } = await import('./focus.routes.js');

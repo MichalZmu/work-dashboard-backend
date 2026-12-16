@@ -11,8 +11,6 @@ import { User } from '../models/User.js';
 test('shared day plan migrates ordered pins once, enforces a mixed limit and works without Habitica', async t => {
     const secret = 'day-plan-local-test';
     process.env.JWT_SECRET = secret;
-    process.env.NOTION_KEY = 'unused-local';
-    process.env.NOTION_DATABASE_ID = 'unused-local';
     const { dayPlanRouter } = await import('../routes/day-plan.routes.js');
     const { myTasksRouter } = await import('../routes/my-tasks.routes.js');
     const { default: userRouter } = await import('../routes/user.routes.js');

@@ -17,7 +17,6 @@ test('isolated MongoDB: owner scope, full aggregates, operation receipts, migrat
     t.after(async () => { await mongoose.disconnect(); await mongo.stop(); });
     process.env.MONGO_URI = mongo.getUri();
     process.env.JWT_SECRET = 'audit-isolated-test-only';
-    process.env.NOTION_KEY = 'unused'; process.env.NOTION_DATABASE_ID = 'unused';
     await mongoose.connect(process.env.MONGO_URI);
     await Promise.all([User.init(), TaskEvent.init(), TaskOperation.init()]);
     const authRouter = (await import('../routes/auth.routes.js')).default;

@@ -22,7 +22,9 @@ pozostały aktywne. Odczytowa kontrola bazy nie wykazała konfliktów kont Googl
 
 ## Konfiguracja środowiska
 
-Wymagane: `JWT_SECRET`, `NOTION_KEY`, `NOTION_DATABASE_ID`, `MONGO_URI`.
+Wymagane: `JWT_SECRET`, `MONGO_URI`. Od usunięcia integracji Notion API nie odczytuje
+`NOTION_KEY` ani `NOTION_DATABASE_ID`. Zostaw je na serwerze, dopóki rollback do wydania
+sprzed tej zmiany jest możliwy, bo starsze wydanie wymaga ich przy starcie.
 Logowanie Google wymaga również `GOOGLE_CLIENT_ID` zgodnego z frontendem.
 Przy przenoszeniu istniejącej bazy należy zachować używane sekrety.
 

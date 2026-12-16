@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 const preload = fileURLToPath(new URL('./test-environment.mjs', import.meta.url));
-const keys = ['NODE_ENV', 'JWT_SECRET', 'NOTION_KEY', 'NOTION_DATABASE_ID', 'MONGO_URI'];
-const optional = ['HABITICA_API_KEY', 'HABITICA_USER_ID', 'ENCRYPTION_KEY', 'GOOGLE_CLIENT_ID',
+const keys = ['NODE_ENV', 'JWT_SECRET', 'MONGO_URI'];
+const optional = ['HABITICA_API_KEY', 'HABITICA_USER_ID', 'ENCRYPTION_KEY', 'NOTION_KEY', 'NOTION_DATABASE_ID', 'GOOGLE_CLIENT_ID',
   'AUDIT_MONGO_URI', 'FRONTEND_ORIGINS', 'HOST', 'PORT', 'DOTENV_KEY'];
 
 test('test preload replaces inherited credentials and never reads the local .env', t => {
@@ -33,8 +33,8 @@ test('test preload replaces inherited credentials and never reads the local .env
   });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), {
-    values: { NODE_ENV: 'test', JWT_SECRET: 'local-only-test-key', NOTION_KEY: 'unused',
-      NOTION_DATABASE_ID: 'unused-test-database', MONGO_URI: 'mongodb://127.0.0.1:1/isolated-test' },
+    values: { NODE_ENV: 'test', JWT_SECRET: 'local-only-test-key',
+      MONGO_URI: 'mongodb://127.0.0.1:1/isolated-test' },
     optional: [], sentinelLoaded: false, config: { parsed: {} },
   });
 });

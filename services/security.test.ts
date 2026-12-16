@@ -5,8 +5,6 @@ import bcrypt from "bcryptjs";
 import { User } from "../models/User.js";
 import { response } from "../testing/unit-fixtures.js";
 process.env.JWT_SECRET = "unit-only-secret";
-process.env.NOTION_KEY = "unused";
-process.env.NOTION_DATABASE_ID = "unused";
 process.env.ENCRYPTION_KEY = "12345678901234567890123456789012";
 const { authenticateToken } = await import("../middleware/auth.js");
 const { login, register, session, emailLookup } = await import(

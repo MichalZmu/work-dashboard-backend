@@ -93,7 +93,7 @@ Frontend jest budowany z kopii źródeł w katalogu tymczasowym; konfiguracja lo
 i pliki środowiskowe użytkownika nie są zmieniane. Proxy obsługuje API pod tym samym
 originem, a porty są przydzielane dynamicznie.
 
-Backend E2E blokuje połączenia HTTP do usług zewnętrznych. Habitica i Notion mają
+Backend E2E blokuje połączenia HTTP do usług zewnętrznych. Habitica ma
 kontrolowane odpowiedzi. Google OAuth pozostaje niedostępne w tym środowisku;
 przebieg obejmuje rejestrację i logowanie hasłem, nie zewnętrzne okno Google.
 

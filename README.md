@@ -18,8 +18,8 @@ ekrany i instrukcja uruchomienia interfejsu znajdują się w README
 - Tworzenie, odczyt, edycja i usuwanie wpisów dziennika postępów To Do.
 - Przechowywanie celów, preferencji list, przypiętych priorytetów i układu statystyk.
 
-Kod zawiera również odczyt zadań i statystyk Notion. Moduł jest wyłączony w interfejsie,
-ale jego trasy API pozostają zamontowane i korzystają ze wspólnej konfiguracji serwera.
+Integracja z Notion została usunięta. API nie udostępnia już tras `/api/tasks`
+i `/api/tasks/stats` ani nie wymaga konfiguracji Notion.
 
 ## Technologie i struktura
 
@@ -29,14 +29,14 @@ ale jego trasy API pozostają zamontowane i korzystają ze wspólnej konfiguracj
 | API i walidacja  | Express 4, Zod, CORS                            |
 | Baza danych      | MongoDB, Mongoose 9                             |
 | Uwierzytelnianie | JWT, bcryptjs, google-auth-library              |
-| Integracje       | Habitica API, Notion SDK                        |
+| Integracje       | Habitica API                                    |
 | Testy            | Node.js Test Runner, tsx, mongodb-memory-server |
 
 ```text
 server.ts       # Start serwera i zamykanie połączeń
 api/            # Aplikacja Express, CORS, połączenie z bazą i montowanie tras
 routes/         # Trasy HTTP i walidacja żądań
-controllers/    # Kontrolery uwierzytelniania, ustawień i Notion
+controllers/    # Kontrolery uwierzytelniania i ustawień
 services/       # Reguły działania, integracje i agregacje
 models/         # Modele Mongoose oraz indeksy
 middleware/     # Weryfikacja sesji aplikacji
@@ -59,8 +59,6 @@ lub przekaż zmienne przez środowisko procesu. Lokalny serwer ładuje `.env` pr
 | -------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `MONGO_URI`                | Tak        | Adres bazy MongoDB.                                                                                                                                             |
 | `JWT_SECRET`               | Tak        | Sekret podpisywania tokenów aplikacji.                                                                                                                          |
-| `NOTION_KEY`               | Tak        | Klucz integracji Notion wymagany przez obecną inicjalizację API.                                                                                                |
-| `NOTION_DATABASE_ID`       | Tak        | Identyfikator bazy Notion wymagany przez obecną inicjalizację API.                                                                                              |
 | `GOOGLE_CLIENT_ID`         | Dla Google | Publiczny Client ID zgodny z konfiguracją frontendu.                                                                                                            |
 | `FRONTEND_ORIGINS`         | Nie        | Lista dozwolonych originów rozdzielona przecinkami. Domyślnie: `http://localhost`, `http://localhost:4200` i `https://task-manager-notion-frontend.vercel.app`. |
 | `HOST`                     | Nie        | Adres nasłuchu; domyślnie `127.0.0.1`.                                                                                                                          |
@@ -68,8 +66,7 @@ lub przekaż zmienne przez środowisko procesu. Lokalny serwer ładuje `.env` pr
 | `NODE_ENV`                 | Nie        | Domyślnie `development`; dla wdrożenia `production`.                                                                                                            |
 | `PUBLIC_DOCUMENTS_ENABLED` | Nie        | Domyślnie wyłączone; `true` włącza obsługę akceptacji dokumentów w rejestracji Google.                                                                          |
 
-`NOTION_KEY` i `NOTION_DATABASE_ID` są obecnie wymagane przy starcie także wtedy, gdy moduł
-Notion jest wyłączony we frontendzie. Dane Habitica User ID i API Key podaje się w ustawieniach
+Dane Habitica User ID i API Key podaje się w ustawieniach
 konta aplikacji; nie są globalnymi zmiennymi serwera. Sekrety i pliki `.env` pozostają poza
 repozytorium i publicznym buildem frontendu.
 
@@ -135,7 +132,6 @@ Właściciel sesji Pomodoro, wpisów dziennika, historii i ustawień pochodzi z 
 | `GET`, `POST`   | `/api/focus`                                                                     | Odczyt stanu i rozpoczęcie fazy Pomodoro.                         |
 | `POST`          | `/api/focus/:id/action`                                                          | Pauza, wznowienie, zakończenie i anulowanie.                      |
 | `GET`           | `/api/focus/summary`, `/api/focus/week`, `/api/focus/task`                       | Raport dzienny, tygodniowy i zadania.                             |
-| `GET`           | `/api/tasks`, `/api/tasks/stats`                                                 | Odczyt danych Notion.                                             |
 | `POST`          | `/api/forgot-password`, `/api/reset-password`                                    | Reset hasła; obecnie bez dostawcy poczty.                         |
 
 `POST /api/habitica/webhook` jest wyłączony i zwraca `410` bez zapisu danych.
@@ -192,8 +188,6 @@ README opisuje bieżący kod; informacje o opublikowanych wydaniach są zapisane
 - Aplikacja tworzy osobiste To Do w Habitice. Inne typy zadań tworzy się bezpośrednio w Habitice, gdzie dostępne są także usuwanie zadań i edycja ich treści oraz harmonogramów.
 - Reset hasła ma formularze i implementację tokenów, ale [router uwierzytelniania](routes/auth.routes.ts)
   nie przekazuje dostawcy poczty do `createPasswordRouter`. Poprawne żądanie resetu zwraca obecnie `503`.
-- Moduł Notion używa konfiguracji serwera i pozostaje wyłączony w interfejsie. Wyłączenie go
-  we frontendzie nie wyłącza tras API.
 
 ## Regulamin i polityka prywatności — tryb portfolio
 

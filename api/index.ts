@@ -4,7 +4,6 @@ import dotenv from "dotenv";
 
 import authRoutes from "../routes/auth.routes.js";
 import userRoutes from "../routes/user.routes.js";
-import taskRoutes from "../routes/task.routes.js";
 import { statsRouter } from "../routes/habitica.routes.js";
 import connectDB from "../utils/db.js";
 import { focusRouter } from '../routes/focus.routes.js';
@@ -48,7 +47,6 @@ app.use(async (req, res, next) => {
 
 app.use("/api", authRoutes);
 app.use("/api/user", userRoutes);
-app.use("/api/tasks", taskRoutes);
 app.use("/api/habitica", statsRouter);
 app.use('/api/focus', focusRouter);
 app.use('/api/my-tasks', myTasksRouter);
