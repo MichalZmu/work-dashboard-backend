@@ -16,7 +16,7 @@ test('Google login, consent, linking, races, replay and password-only reset on i
     const mongo = await MongoMemoryServer.create({ instance: { ip: '127.0.0.1' } });
     t.after(async () => { await mongoose.disconnect(); await mongo.stop(); });
     await mongoose.connect(mongo.getUri());
-    process.env.JWT_SECRET = 'google-isolated-test'; process.env.NOTION_KEY = 'unused'; process.env.NOTION_DATABASE_ID = 'unused';
+    process.env.JWT_SECRET = 'google-isolated-test';
     await Promise.all([User.init(), GoogleAttempt.init(), RequestLimit.init()]);
     const { createGoogleRouter } = await import('../routes/google.routes.js');
     const { login, register } = await import('../controllers/auth.controllers.js');

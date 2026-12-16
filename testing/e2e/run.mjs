@@ -22,7 +22,7 @@ await mkdir(artifacts, { recursive: true });
 // Use a minimal child environment; do not inherit developer database URLs or tokens.
 const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => /^(PATH|HOME|TMPDIR|TEMP|TMP|SystemRoot|CHROME_BIN|AGENT_BROWSER_EXECUTABLE_PATH)$/.test(key)));
 Object.assign(env, { NODE_ENV: 'test', DOTENV_CONFIG_PATH: resolve(artifacts, 'nonexistent.env'), E2E_BACKEND_DIR: backend,
-  JWT_SECRET: randomUUID(), NOTION_KEY: 'secret_e2e_unused', NOTION_DATABASE_ID: '00000000-0000-4000-8000-000000000000',
+  JWT_SECRET: randomUUID(),
   GOOGLE_CLIENT_ID: '', PUBLIC_DOCUMENTS_ENABLED: 'false', AI_RESUMPTION_ENABLED: 'true',
   AI_RESUMPTION_MODEL: 'isolated-e2e-model', AI_RESUMPTION_ACTIVE_KEY_ID: 'e2e',
   AI_RESUMPTION_KEYRING: JSON.stringify({ e2e: randomBytes(32).toString('base64') }) });

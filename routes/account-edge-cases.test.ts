@@ -5,8 +5,6 @@ import { User } from "../models/User.js";
 import { RequestLimit } from "../models/RequestLimit.js";
 import { query, response } from "../testing/unit-fixtures.js";
 process.env.JWT_SECRET = "unit-only";
-process.env.NOTION_KEY = "unused";
-process.env.NOTION_DATABASE_ID = "unused";
 const { createPasswordRouter } = await import("./password.routes.js");
 const userRouter = (await import("./user.routes.js")).default;
 

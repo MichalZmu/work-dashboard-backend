@@ -4,8 +4,6 @@ import { createHmac } from "node:crypto";
 import TaskEvent from "../models/TaskEvent.js";
 import { query, response } from "../testing/unit-fixtures.js";
 process.env.JWT_SECRET = "history-unit-only";
-process.env.NOTION_KEY = "unused";
-process.env.NOTION_DATABASE_ID = "unused";
 const { historyRouter } = await import("./history.routes.js");
 const owner = "000000000000000000000001";
 async function invoke(

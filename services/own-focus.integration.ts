@@ -13,8 +13,6 @@ import { User } from '../models/User.js';
 test('own Pomodoro is private, independent of card completion and shares the active-phase limit', async t => {
     const secret = 'own-focus-local-test';
     process.env.JWT_SECRET = secret;
-    process.env.NOTION_KEY = 'unused-local';
-    process.env.NOTION_DATABASE_ID = 'unused-local';
     const { focusRouter } = await import('../routes/focus.routes.js');
     const { myTasksRouter } = await import('../routes/my-tasks.routes.js');
     const mongo = await MongoMemoryReplSet.create({ replSet: { count: 1, ip: '127.0.0.1' } });

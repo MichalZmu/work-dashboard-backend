@@ -15,8 +15,6 @@ import { dayPlanRouter } from "./day-plan.routes.js";
 import { progressRouter } from "./task-progress.routes.js";
 import { focusRouter } from "./focus.routes.js";
 process.env.JWT_SECRET = "unit-only";
-process.env.NOTION_KEY = "unused";
-process.env.NOTION_DATABASE_ID = "unused";
 process.env.ENCRYPTION_KEY = "12345678901234567890123456789012";
 const { settingsRouter } = await import("./settings.routes.js");
 const taskId = "00000000-0000-4000-8000-000000000001",

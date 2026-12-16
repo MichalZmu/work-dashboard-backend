@@ -7,8 +7,6 @@ import { User } from "../models/User.js";
 import TaskEvent from "../models/TaskEvent.js";
 import { RequestLimit } from "../models/RequestLimit.js";
 process.env.JWT_SECRET ??= "audit-test-key";
-process.env.NOTION_KEY ??= "unused";
-process.env.NOTION_DATABASE_ID ??= "unused";
 process.env.MONGO_URI ??= "mongodb://127.0.0.1:27017/unused-audit-tests";
 const { historyRouter } = await import("./history.routes.js");
 const authRouter = (await import("./auth.routes.js")).default;

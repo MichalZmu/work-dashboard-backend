@@ -5,8 +5,6 @@ import { GoogleAttempt } from '../models/GoogleAttempt.js';
 import { RequestLimit } from '../models/RequestLimit.js';
 
 process.env.JWT_SECRET ??= 'google-documents-test';
-process.env.NOTION_KEY ??= 'unused';
-process.env.NOTION_DATABASE_ID ??= 'unused';
 const { createGoogleRouter } = await import('./google.routes.js');
 const originalSetting = process.env.PUBLIC_DOCUMENTS_ENABLED;
 afterEach(() => {
