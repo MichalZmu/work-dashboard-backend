@@ -2,7 +2,8 @@
 
 Wymagane: Node.js 22, npm i Chrome/Chromium. Dla domyślnego środowiska E2E
 potrzebny jest działający Docker lub zgodne środowisko obsługiwane przez Testcontainers.
-Pierwsze uruchomienie lokalne pobiera obraz `mongo:7.0.16` i przeglądarkę.
+Pierwsze uruchomienie lokalne pobiera oficjalny obraz `mongo:7.0.16` z rejestru
+`public.ecr.aws/docker/library`, bez logowania do Docker Hub, oraz przeglądarkę.
 CI na Ubuntu 24.04 używa Chrome dostarczonego z obrazem runnera i izolowanej
 sesji agent-browser, bez dodatkowego pobierania Chromium i pakietów APT.
 Brak Chrome przerywa E2E; nie pomija testów.
