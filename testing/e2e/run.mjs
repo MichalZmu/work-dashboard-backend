@@ -62,7 +62,7 @@ try {
     mongo = await MongoMemoryReplSet.create({ binary: { version: '7.0.16' }, replSet: { count: 1, ip: '127.0.0.1' } });
     env.MONGO_URI = mongo.getUri('e2e');
   } else {
-    mongo = await new MongoDBContainer('mongo:7.0.16').start();
+    mongo = await new MongoDBContainer('public.ecr.aws/docker/library/mongo:7.0.16').start();
     env.MONGO_URI = `${mongo.getConnectionString()}/e2e?directConnection=true`;
   }
   interrupted.signal.throwIfAborted();
