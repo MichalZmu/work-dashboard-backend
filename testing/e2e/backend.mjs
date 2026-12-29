@@ -15,11 +15,24 @@ const mongoose = requireBackend('mongoose');
 
 nock.disableNetConnect();
 nock.enableNetConnect(host => /^(127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/.test(host));
+const daily = { id: '44444444-4444-4444-8444-444444444444', type: 'daily', userId: '11111111-1111-4111-8111-111111111111',
+  text: 'Daily z minimum E2E', notes: '', tags: [], completed: false, isDue: true, nextDue: [], history: [] };
 nock('https://habitica.com').persist().get('/api/v3/tasks/user').query(true)
-  .reply(200, { success: true, data: [] });
+  .reply(200, request => ({ success: true, data: new URL(request.url).searchParams.get('type') === 'dailys' ? [daily] : [] }));
+nock('https://habitica.com').persist().get(`/api/v3/tasks/${daily.id}`).reply(200, () => ({ success: true, data: daily }));
+nock('https://habitica.com').persist().post(`/api/v3/tasks/${daily.id}/score/up`).reply(200, () => {
+  daily.completed = true;
+  daily.history.push({ date: Date.now(), value: 0, isDue: true, completed: true });
+  return { success: true, data: {} };
+});
+nock('https://habitica.com').persist().post(`/api/v3/tasks/${daily.id}/score/down`).reply(200, () => {
+  daily.completed = false;
+  daily.history.pop();
+  return { success: true, data: {} };
+});
 nock('https://habitica.com').persist().get('/api/v3/tags').reply(200, { success: true, data: [] });
 nock('https://habitica.com').persist().get('/api/v3/user').query(true)
-  .reply(200, { success: true, data: { id: '11111111-1111-4111-8111-111111111111', preferences: {} } });
+  .reply(200, { success: true, data: { id: '11111111-1111-4111-8111-111111111111', preferences: {}, history: { exp: [] } } });
 // Controlled providers only; all other external traffic remains blocked.
 nock('https://habitica.com').persist().get('/api/v3/tasks/22222222-2222-4222-8222-222222222222')
   .reply(200, { success: true, data: { id: '22222222-2222-4222-8222-222222222222', type: 'todo',

@@ -15,18 +15,18 @@ export class RoutinesUpstreamError extends Error {}
 export class RoutinesIntegrationMissingError extends Error {}
 export class RoutinesContextChangedError extends Error {}
 
-async function credentials(owner: string) {
+export async function credentials(owner: string) {
     const user = await User.findById(owner);
     if (!user) throw new RoutinesIntegrationMissingError('Użytkownik nie istnieje.');
     if (!user.habiticaUserId || !user.habiticaApiKey) return null;
     return { id: user.habiticaUserId, key: user.habiticaApiKey };
 }
 
-function headersFor(id: string, key: string): Headers {
+export function headersFor(id: string, key: string): Headers {
     return { 'Content-Type': 'application/json', 'x-api-user': id, 'x-api-key': key, 'x-client': `${id}-task-manager-notion` };
 }
 
-async function getData<T>(headers: Headers, path: string): Promise<T> {
+export async function getData<T>(headers: Headers, path: string): Promise<T> {
     const response = await fetch(`${BASE}${path}`, { headers, signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new RoutinesUpstreamError(`Habitica returned ${response.status}.`);
     let json: unknown;
@@ -37,7 +37,7 @@ async function getData<T>(headers: Headers, path: string): Promise<T> {
     return json.data as T;
 }
 
-function validProfile(data: unknown): ValidProfile {
+export function validProfile(data: unknown): ValidProfile {
     if (!data || typeof data !== 'object') throw new RoutinesUpstreamError('Habitica profile is invalid.');
     const preferences = (data as Profile).preferences;
     if (!preferences || typeof preferences !== 'object') throw new RoutinesUpstreamError('Habitica preferences are missing.');

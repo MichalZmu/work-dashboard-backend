@@ -10,6 +10,7 @@ import { focusRouter } from '../routes/focus.routes.js';
 import { myTasksRouter } from '../routes/my-tasks.routes.js';
 import { dayPlanRouter } from '../routes/day-plan.routes.js';
 import { routinesRouter } from '../routes/routines.routes.js';
+import { dailyGoalsRouter } from '../routes/daily-goals.routes.js';
 
 dotenv.config();
 
@@ -47,6 +48,7 @@ app.use(async (req, res, next) => {
 
 app.use("/api", authRoutes);
 app.use("/api/user", userRoutes);
+app.use('/api/habitica/daily-goals', dailyGoalsRouter);
 app.use("/api/habitica", statsRouter);
 app.use('/api/focus', focusRouter);
 app.use('/api/my-tasks', myTasksRouter);
